@@ -4921,8 +4921,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 2.4113843, y: 1, z: 2.6017053}
+  m_Center: {x: -0.02810213, y: -1.3838101e-11, z: 0.800843}
 --- !u!54 &574552719
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -6739,7 +6739,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 809794695439113609, guid: 98c57f100a7d7684dba02b8725bbc5d8, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 116.55
+      value: 116.31
       objectReference: {fileID: 0}
     - target: {fileID: 809794695439113609, guid: 98c57f100a7d7684dba02b8725bbc5d8, type: 3}
       propertyPath: m_LocalPosition.y
@@ -6747,7 +6747,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 809794695439113609, guid: 98c57f100a7d7684dba02b8725bbc5d8, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -55.61
+      value: -55.96
       objectReference: {fileID: 0}
     - target: {fileID: 809794695439113609, guid: 98c57f100a7d7684dba02b8725bbc5d8, type: 3}
       propertyPath: m_LocalRotation.w
@@ -6828,8 +6828,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 2.0480416, y: 1, z: 2.475634}
+  m_Center: {x: 0.074474074, y: 0, z: 0.73781693}
 --- !u!54 &863048069
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -7067,8 +7067,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1.7005764, y: 1.2231548, z: 3.1587522}
+  m_Center: {x: -0.004534845, y: 0.11157751, z: 0.49233362}
 --- !u!54 &905169997
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -7869,8 +7869,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 2.3440812, y: 1, z: 2.7080195}
+  m_Center: {x: -0.1372534, y: 0, z: 0.85400546}
 --- !u!54 &1021341680
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -8516,7 +8516,7 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 1
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -9159,8 +9159,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 2.3749123, y: 1, z: 2.1069608}
+  m_Center: {x: 0.1506796, y: 0, z: 0.553475}
 --- !u!54 &1186116992
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -10394,8 +10394,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 2.1188617, y: 1, z: 2.6683476}
+  m_Center: {x: -0.0846845, y: 0, z: 0.83416426}
 --- !u!54 &1523508825
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -11018,8 +11018,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 2.329672, y: 1, z: 2.271128}
+  m_Center: {x: 0.09562279, y: 0, z: 0.6355647}
 --- !u!54 &1628432875
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -12638,8 +12638,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 2.379902, y: 1, z: 2.3302777}
+  m_Center: {x: -0.14171349, y: -6.646751e-11, z: 0.66514003}
 --- !u!54 &1903466687
 Rigidbody:
   m_ObjectHideFlags: 0
