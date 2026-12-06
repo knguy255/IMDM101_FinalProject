@@ -2078,8 +2078,7 @@ Transform:
   m_LocalPosition: {x: -45.9, y: 5.82, z: -14.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 239708876}
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 25.9, y: 97.5, z: 0}
 --- !u!114 &237768625
@@ -2173,7 +2172,7 @@ RectTransform:
   m_Children:
   - {fileID: 1751032897}
   - {fileID: 1151605356}
-  m_Father: {fileID: 237768624}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -6156,6 +6155,7 @@ GameObject:
   - component: {fileID: 855470025}
   - component: {fileID: 855470027}
   - component: {fileID: 855470026}
+  - component: {fileID: 855470028}
   m_Layer: 5
   m_Name: 'Health '
   m_TagString: Untagged
@@ -6220,6 +6220,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 855470024}
   m_CullTransparentMesh: 1
+--- !u!114 &855470028
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 855470024}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d740a5515621e0e43b5157d4b8282420, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthBarUI
+  health: 270
+  rectTransform: {fileID: 855470025}
 --- !u!1001 &911041071
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7422,6 +7436,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9bec42dd46d6146e785fea4912d14d76, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1106565125}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9bec42dd46d6146e785fea4912d14d76, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1106565126}
   m_SourcePrefab: {fileID: 100100000, guid: 9bec42dd46d6146e785fea4912d14d76, type: 3}
 --- !u!4 &1106565123 stripped
 Transform:
@@ -7469,6 +7486,27 @@ MonoBehaviour:
   rotationSpeed: 720
   jumpHeight: 1.5
   gravityValue: -9.81
+  healthBar: {fileID: 855470028}
+  movementCamera: {fileID: 237768624}
+  moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  jumpAction: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+--- !u!114 &1106565126
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 20452537}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28997c5023af44a9d870838586f945ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnityPlayerController
+  playerSpeed: 5
+  rotationSpeed: 720
+  jumpHeight: 1.5
+  gravityValue: -9.81
+  healthBar: {fileID: 855470028}
   movementCamera: {fileID: 237768624}
   moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   jumpAction: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
@@ -10292,9 +10330,8 @@ GameObject:
   - component: {fileID: 1751032897}
   - component: {fileID: 1751032899}
   - component: {fileID: 1751032898}
-  - component: {fileID: 1751032900}
   m_Layer: 5
-  m_Name: Health Bar
+  m_Name: Health Bar BG
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10358,23 +10395,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1751032896}
   m_CullTransparentMesh: 1
---- !u!114 &1751032900
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1751032896}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d740a5515621e0e43b5157d4b8282420, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HealthBarUI
-  health: 0
-  MAX_HEALTH: 0
-  width: 0
-  height: 0
-  healthBarTexture: {fileID: 1751032897}
 --- !u!1001 &1762882274
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12492,6 +12512,7 @@ PrefabInstance:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 239708876}
   - {fileID: 237768624}
   - {fileID: 2013020743}
   - {fileID: 273425321}

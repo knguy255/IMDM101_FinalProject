@@ -1,12 +1,14 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class _UnityPlayerController : MonoBehaviour
+public class playerControl : MonoBehaviour
 {
     public float playerSpeed = 5f;
     public float rotationSpeed = 720f;
     public float jumpHeight = 1.5f;
     public float gravityValue = -9.81f;
+    private int bananaCount = 0;
+    public HealthBarUI healthBar; // Reference to the HealthBarUI script
 
     public Transform movementCamera;
     public InputActionReference moveAction; // expects Vector2
@@ -36,8 +38,7 @@ public class _UnityPlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {   // How to use manul input (GetKeyDown Approach)
-        if (Input.GetKeyDown(KeyCode.Q))
-        {
+        if(Input.GetKeyDown(KeyCode.Q)){
             Debug.Log("Q down");
         }
         else if (Input.GetKeyUp(KeyCode.Q))
@@ -94,15 +95,19 @@ public class _UnityPlayerController : MonoBehaviour
         {
             verticalSpeed = 0f;
         }
+
+        // 6. Play the walking animation while moving on the ground.
+        //animator.SetBool("IsMoving", move != Vector3.zero && isGrounded);
     }
 
-    private int bananaCount = 0;
-
     void OnTriggerEnter(Collider other) {
-        if (other.gameObject.CompareTag("Collectible")) {
-            other.gameObject.SetActive(false); 
+        if (other.gameObject.CompareTag("Collectible"))
+        {
+            other.gameObject.SetActive(false);
             bananaCount++;
             Debug.Log("Bananas collected: " + bananaCount + " / 39");
+
+            healthBar.AddHealth(20f);
         }
     }
 }
