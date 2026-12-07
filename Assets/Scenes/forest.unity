@@ -593,7 +593,7 @@ Transform:
   m_GameObject: {fileID: 32295198}
   serializedVersion: 2
   m_LocalRotation: {x: 0.14775982, y: 0.7327175, z: -0.16848776, w: 0.64257604}
-  m_LocalPosition: {x: -59.100002, y: 10.040001, z: -51}
+  m_LocalPosition: {x: -0.29999924, y: 1.3199999, z: -0.099998474}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7175,8 +7175,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthBarUI
   health: 270
   gameOverUI: {fileID: 214102811}
-  healthBar: {fileID: 1173379445}
-  confetti: {fileID: 32295198}
   rectTransform: {fileID: 1173379444}
 --- !u!114 &1173379446
 MonoBehaviour:
@@ -9257,7 +9255,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9bec42dd46d6146e785fea4912d14d76, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 31.1
+      value: 33.3
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9bec42dd46d6146e785fea4912d14d76, type: 3}
       propertyPath: m_LocalRotation.w
@@ -9303,34 +9301,13 @@ PrefabInstance:
       addedObject: {fileID: 1651070225}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9bec42dd46d6146e785fea4912d14d76, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1651070224}
+      addedObject: {fileID: 1651070226}
   m_SourcePrefab: {fileID: 100100000, guid: 9bec42dd46d6146e785fea4912d14d76, type: 3}
 --- !u!4 &1651070223 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9bec42dd46d6146e785fea4912d14d76, type: 3}
   m_PrefabInstance: {fileID: 1651070222}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1651070224
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1339848258}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c0368a532665c46d38cbe2c5524e93a6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UnityPlayerController
-  playerSpeed: 5
-  rotationSpeed: 720
-  jumpHeight: 1.5
-  gravityValue: -9.81
-  healthBar: {fileID: 1173379445}
-  confetti: {fileID: 32295198}
-  movementCamera: {fileID: 1248175507}
-  moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  jumpAction: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!143 &1651070225
 CharacterController:
   m_ObjectHideFlags: 0
@@ -9356,6 +9333,27 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 1.11, z: 0}
+--- !u!114 &1651070226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1339848258}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec301cf1d44d4484b9b0bf781b77f24c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::forestPlayerControl
+  playerSpeed: 5
+  rotationSpeed: 720
+  jumpHeight: 1.5
+  gravityValue: -9.81
+  healthBar: {fileID: 1173379445}
+  confetti: {fileID: 32295198}
+  movementCamera: {fileID: 1248175507}
+  moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  jumpAction: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!1001 &1673604963
 PrefabInstance:
   m_ObjectHideFlags: 0
