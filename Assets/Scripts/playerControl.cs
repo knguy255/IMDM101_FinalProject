@@ -107,7 +107,12 @@ public class playerControl : MonoBehaviour
             bananaCount++;
             Debug.Log("Bananas collected: " + bananaCount + " / 39");
 
-            healthBar.AddHealth(20f);
+            healthBar.AddHealth(10f);
+        }
+
+        if (bananaCount >= 39)
+        {
+            // win 
         }
     }
 }

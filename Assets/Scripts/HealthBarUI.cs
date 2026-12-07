@@ -4,6 +4,7 @@ public class HealthBarUI : MonoBehaviour
 {
 
     public float health = 270f; // max health (width of the health bar)
+    public GameObject gameOverUI; 
 
     [SerializeField]
     RectTransform rectTransform;
@@ -22,6 +23,13 @@ public class HealthBarUI : MonoBehaviour
         {
             health -= Time.deltaTime * 10f;
             UpdateHealthBar();
+        }
+
+        // else display "Game Over" UI 
+        else
+        {
+            gameOverUI.SetActive(true);
+            Time.timeScale = 0f;
         }
     }
 
