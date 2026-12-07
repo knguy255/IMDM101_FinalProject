@@ -46,9 +46,16 @@ public class HealthBarUI : MonoBehaviour
         Debug.Log("Health added: " + amount + ", New Health: " + health);
     }
 
+    // Method to stop the health bar from updating
+    public void StopHealthBar()
+    {
+        enabled = false; 
+    }
+
     private void UpdateHealthBar()
     {
         rectTransform.sizeDelta = new Vector2(health, rectTransform.sizeDelta.y);
     }
+
 
 }

@@ -9,6 +9,7 @@ public class playerControl : MonoBehaviour
     public float gravityValue = -9.81f;
     private int bananaCount = 0;
     public HealthBarUI healthBar; // Reference to the HealthBarUI script
+    public GameObject confetti;
 
     public Transform movementCamera;
     public InputActionReference moveAction; // expects Vector2
@@ -105,14 +106,15 @@ public class playerControl : MonoBehaviour
         {
             other.gameObject.SetActive(false);
             bananaCount++;
-            Debug.Log("Bananas collected: " + bananaCount + " / 39");
+            Debug.Log("Bananas collected: " + bananaCount + " / 40");
 
             healthBar.AddHealth(10f);
         }
 
-        if (bananaCount >= 39)
+        if (bananaCount >= 40)
         {
-            // win 
+            healthBar.StopHealthBar();
+            confetti.SetActive(true);
         }
     }
 }
