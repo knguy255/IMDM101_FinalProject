@@ -11,6 +11,8 @@ public class oceanPlayerControl : MonoBehaviour
     public float speechBubbleDelay = 3f;
     public GameObject[] bananaObjects; // Array to hold references to banana GameObjects
 
+    public HealthBarUI healthBar; // Reference to the HealthBarUI script
+    public GameObject confetti;
 
 
     public Transform movementCamera;
@@ -130,6 +132,15 @@ public class oceanPlayerControl : MonoBehaviour
             other.gameObject.SetActive(false);
             bananaCount++;
             Debug.Log("Bananas collected: " + bananaCount + " / 5");
+
+            healthBar.AddHealth(10f);
+
+        }
+
+        if (bananaCount >= 5)
+        {
+            healthBar.StopHealthBar();
+            confetti.SetActive(true);
         }
     }
 

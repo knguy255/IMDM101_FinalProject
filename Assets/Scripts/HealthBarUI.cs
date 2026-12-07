@@ -4,7 +4,8 @@ public class HealthBarUI : MonoBehaviour
 {
 
     public float health = 270f; // max health (width of the health bar)
-    public GameObject gameOverUI; 
+    public GameObject gameOverUI;
+
 
     [SerializeField]
     RectTransform rectTransform;
@@ -43,7 +44,6 @@ public class HealthBarUI : MonoBehaviour
         }
 
         UpdateHealthBar();
-        Debug.Log("Health added: " + amount + ", New Health: " + health);
     }
 
     // Method to stop the health bar from updating
