@@ -11,6 +11,9 @@ public class forestPlayerControl : MonoBehaviour
     public HealthBarUI healthBar; // Reference to the HealthBarUI script
     public GameObject confetti;
 
+    public AudioClip bananaPickupSound;
+    private AudioSource audioSource;
+
     public Transform movementCamera;
     public InputActionReference moveAction; // expects Vector2
     public InputActionReference jumpAction; // expects Button
@@ -23,6 +26,7 @@ public class forestPlayerControl : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
         animator = GetComponent<Animator>();
+        audioSource = GetComponent<AudioSource>();
     }
 
     void OnEnable()
@@ -106,6 +110,15 @@ public class forestPlayerControl : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Collectible"))
         {
+            if (other.gameObject.CompareTag("Collectible"))
+            {
+                // Play the banana pickup sound
+                if (bananaPickupSound != null && audioSource != null)
+                {
+                    audioSource.PlayOneShot(bananaPickupSound);
+                }
+            }
+            
             other.gameObject.SetActive(false);
             bananaCount++;
             Debug.Log("Bananas collected: " + bananaCount + " / 68");
