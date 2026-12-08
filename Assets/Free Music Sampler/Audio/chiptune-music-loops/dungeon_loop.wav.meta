@@ -1,0 +1,29 @@
+fileFormatVersion: 2
+guid: 44651601bb723d3efdc487d5e26b81a9
+AudioImporter:
+  externalObjects: {}
+  serializedVersion: 7
+  defaultSettings:
+    loadType: 0
+    sampleRateSetting: 0
+    sampleRateOverride: 44100
+    compressionFormat: 1
+    quality: 1
+    conversionMode: 0
+  platformSettingOverrides: {}
+  forceToMono: 0
+  normalize: 0
+  preloadAudioData: 1
+  loadInBackground: 0
+  ambisonic: 0
+  3D: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 425998
+  packageName: 'Free Game Music Pack: 15 Seamless Loops in 5 Styles'
+  packageVersion: 1.0.3
+  assetPath: Assets/Free Music Sampler/Audio/chiptune-music-loops/dungeon_loop.wav
+  uploadId: 1076534
