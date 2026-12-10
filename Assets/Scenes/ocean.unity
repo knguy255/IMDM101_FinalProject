@@ -4029,8 +4029,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2.6879654, y: 2.42, z: 6.036514}
-  m_Center: {x: 0.21451092, y: 0.16999996, z: 0.12325692}
+  m_Size: {x: 3.2096577, y: 3.3657234, z: 6.036514}
+  m_Center: {x: 0.13294029, y: -0.12786162, z: 0.12325692}
 --- !u!195 &880622474
 NavMeshAgent:
   m_ObjectHideFlags: 0
