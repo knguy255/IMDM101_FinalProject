@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
 
 public class forestPlayerControl : MonoBehaviour
 {
@@ -7,7 +8,11 @@ public class forestPlayerControl : MonoBehaviour
     public float rotationSpeed = 720f;
     public float jumpHeight = 1.5f;
     public float gravityValue = -9.81f;
+
     private int bananaCount = 0;
+    public int totalBananas = 68; 
+    public TextMeshProUGUI bananaText;
+
     public HealthBarUI healthBar; // Reference to the HealthBarUI script
     public GameObject confetti;
 
@@ -21,6 +26,11 @@ public class forestPlayerControl : MonoBehaviour
     private CharacterController controller;
     private Animator animator;
     private float verticalSpeed;
+
+
+    void Start() {
+        UpdateBananaUI();
+    }
 
     void Awake()
     {
@@ -121,15 +131,29 @@ public class forestPlayerControl : MonoBehaviour
             
             other.gameObject.SetActive(false);
             bananaCount++;
-            Debug.Log("Bananas collected: " + bananaCount + " / 68");
-
+            UpdateBananaUI();
+            Debug.Log("Bananas collected: " + bananaCount + " / " + totalBananas);
+    
             healthBar.AddHealth(10f);
         }
 
-        if (bananaCount >= 68)
+        if (bananaCount >= totalBananas)
         {
-            healthBar.StopHealthBar();
-            confetti.SetActive(true);
+            if (healthBar != null)
+            {
+                healthBar.StopHealthBar();
+            }
+            if (confetti != null)
+            {
+                confetti.SetActive(true);
+            }
+        }
+    }
+
+    void UpdateBananaUI() {
+        if (bananaText != null) {
+            int remainingBananas = Mathf.Max(0, totalBananas - bananaCount);
+            bananaText.text = "Bananas Remaining: " + remainingBananas.ToString();
         }
     }
 }
