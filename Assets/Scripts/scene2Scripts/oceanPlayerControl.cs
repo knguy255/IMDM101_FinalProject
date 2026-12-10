@@ -6,7 +6,7 @@ public class oceanPlayerControl : MonoBehaviour
 {
     public float playerSpeed = 5f;
     public float rotationSpeed = 720f;
-    public float waterGravity = -1.5f;
+
 
     // monkey speech bubble
     public GameObject speechBubble;
@@ -15,9 +15,9 @@ public class oceanPlayerControl : MonoBehaviour
 
     public HealthBarUI healthBar; // Reference to the HealthBarUI script
     public GameObject confetti;
+    public GameObject gameOverUI;
 
-    private int bananaCount = 0; 
-    public int totalBananas = 23; 
+    public int totalBananas = 23;
     public TextMeshProUGUI bananaText;
 
     public AudioClip bananaPickupSound;
@@ -68,14 +68,15 @@ public class oceanPlayerControl : MonoBehaviour
 
     void Start()
     {
-        UpdateBananaUI();
+
         speechBubble.SetActive(true);
         Invoke(nameof(HideSpeechBubble),
             speechBubbleDelay);
         Invoke(nameof(showBananas), speechBubbleDelay);
+
     }
 
-    
+
     void HideSpeechBubble()
     {
         speechBubble.SetActive(false);
@@ -93,7 +94,7 @@ public class oceanPlayerControl : MonoBehaviour
 
     void Update()
     {
-  
+        UpdateBananaUI();
 
         // 1. Read movement input (x: left/right, y: forward/backward).
         Vector2 input = moveAction.action.ReadValue<Vector2>();
@@ -125,37 +126,35 @@ public class oceanPlayerControl : MonoBehaviour
                 transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
         }
 
-        // slow underwater gravity so the monkey settles back to the sea floor if it makes contact 
-        // with a hill 
-        verticalSpeed = waterGravity;
+        // 4. Underwater movement has no ground gravity or jumping.
+        verticalSpeed = 0f;
         Vector3 velocity = move * playerSpeed;
         velocity.y = verticalSpeed;
         controller.Move(velocity * Time.deltaTime);
-        
     }
 
+    private int bananaCount = 0;
 
     void OnTriggerEnter(Collider other)
     {
+
         if (other.gameObject.CompareTag("Collectible"))
         {
-            if (other.gameObject.CompareTag("Collectible"))
+            // Play the banana pickup sound
+            if (bananaPickupSound != null && audioSource != null)
             {
-                // Play the banana pickup sound
-                if (bananaPickupSound != null && audioSource != null)
-                {
-                    audioSource.PlayOneShot(bananaPickupSound);
-                }
+                audioSource.PlayOneShot(bananaPickupSound);
             }
-            
+
+
             other.gameObject.SetActive(false);
             bananaCount++;
-            UpdateBananaUI();
             Debug.Log("Bananas collected: " + bananaCount + " / 23");
+       
 
             healthBar.AddHealth(13f);
-
         }
+
 
         if (bananaCount >= 23)
         {
@@ -163,9 +162,10 @@ public class oceanPlayerControl : MonoBehaviour
             confetti.SetActive(true);
         }
     }
-
-    void UpdateBananaUI() {
-        if (bananaText != null) {
+    void UpdateBananaUI()
+    {
+        if (bananaText != null)
+        {
             int remainingBananas = Mathf.Max(0, totalBananas - bananaCount);
             bananaText.text = "Bananas Remaining: " + remainingBananas.ToString();
         }
