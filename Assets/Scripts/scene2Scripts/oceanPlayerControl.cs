@@ -153,7 +153,7 @@ public class oceanPlayerControl : MonoBehaviour
             UpdateBananaUI();
             Debug.Log("Bananas collected: " + bananaCount + " / 23");
 
-            healthBar.AddHealth(10f);
+            healthBar.AddHealth(13f);
 
         }
 
@@ -170,5 +170,7 @@ public class oceanPlayerControl : MonoBehaviour
             bananaText.text = "Bananas Remaining: " + remainingBananas.ToString();
         }
     }
+
+    
 
 }
