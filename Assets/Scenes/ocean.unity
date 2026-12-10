@@ -5425,7 +5425,7 @@ MonoBehaviour:
   confetti: {fileID: 264130040}
   gameOverUI: {fileID: 0}
   totalBananas: 23
-  bananaText: {fileID: 0}
+  bananaText: {fileID: 599633774}
   bananaPickupSound: {fileID: 8300000, guid: 2c5292ba5cf254919a6b9e2b18e04f49, type: 3}
   movementCamera: {fileID: 1668959733}
   moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
