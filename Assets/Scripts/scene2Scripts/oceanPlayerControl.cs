@@ -6,6 +6,7 @@ public class oceanPlayerControl : MonoBehaviour
 {
     public float playerSpeed = 5f;
     public float rotationSpeed = 720f;
+    public float waterGravity = -1.5f;
 
 
     // monkey speech bubble
@@ -126,9 +127,10 @@ public class oceanPlayerControl : MonoBehaviour
                 transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
         }
 
-        // 4. Underwater movement has no ground gravity or jumping.
-        verticalSpeed = 0f;
-        Vector3 velocity = move * playerSpeed;
+        // slow underwater gravity so the monkey settles back to the sea floor if it  makes contact
+        // with a hill 
+        verticalSpeed = waterGravity;
+        Vector3 velocity = move * playerSpeed; 
         velocity.y = verticalSpeed;
         controller.Move(velocity * Time.deltaTime);
     }

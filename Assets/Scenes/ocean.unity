@@ -4029,8 +4029,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.6, y: 2.42, z: 5.79}
-  m_Center: {x: 0, y: 0.17, z: 0}
+  m_Size: {x: 2.6879654, y: 2.42, z: 6.036514}
+  m_Center: {x: 0.21451092, y: 0.16999996, z: 0.12325692}
 --- !u!195 &880622474
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -5395,6 +5395,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::oceanPlayerControl
   playerSpeed: 10
   rotationSpeed: 720
+  waterGravity: -1.5
   speechBubble: {fileID: 1779611278}
   speechBubbleDelay: 3
   bananaObjects:
