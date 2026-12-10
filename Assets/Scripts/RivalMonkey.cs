@@ -31,4 +31,10 @@ public class RivalMonkey : MonoBehaviour
             Debug.Log("Bananas collected: " + bananaCount + " / enemy");
         }
     }
+
+    public int GetBananaCount()
+    {
+        return bananaCount;
+    }
+
 }

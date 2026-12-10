@@ -27,6 +27,8 @@ public class forestPlayerControl : MonoBehaviour
     private Animator animator;
     private float verticalSpeed;
 
+    public RivalMonkey rivalMonkey;
+
 
     void Start() {
         UpdateBananaUI();
@@ -65,6 +67,9 @@ public class forestPlayerControl : MonoBehaviour
 
     void Update()
     {
+
+        UpdateBananaUI();
+
         // 1. Read movement input (x: left/right, y: forward/backward).
         Vector2 input = moveAction.action.ReadValue<Vector2>();
 
@@ -120,14 +125,13 @@ public class forestPlayerControl : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Collectible"))
         {
-            if (other.gameObject.CompareTag("Collectible"))
-            {
+            
                 // Play the banana pickup sound
                 if (bananaPickupSound != null && audioSource != null)
                 {
                     audioSource.PlayOneShot(bananaPickupSound);
                 }
-            }
+            
             
             other.gameObject.SetActive(false);
             bananaCount++;
@@ -151,9 +155,25 @@ public class forestPlayerControl : MonoBehaviour
     }
 
     void UpdateBananaUI() {
+
+        int rivalBananaCount = 0;
+        int remainingBananas = 0;
+
         if (bananaText != null) {
-            int remainingBananas = Mathf.Max(0, totalBananas - bananaCount);
+
+            rivalBananaCount = rivalMonkey.GetBananaCount();
+            remainingBananas = Mathf.Max(0, totalBananas - bananaCount - rivalBananaCount);
+            
             bananaText.text = "Bananas Remaining: " + remainingBananas.ToString();
+        }
+
+        if (remainingBananas <= 0)
+        {
+            healthBar.StopHealthBar();
+            if (bananaCount > rivalBananaCount)
+            {
+                confetti.SetActive(true);
+            }
         }
     }
 }
