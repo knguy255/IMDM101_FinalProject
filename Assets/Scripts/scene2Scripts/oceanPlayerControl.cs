@@ -1,10 +1,12 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
 
 public class oceanPlayerControl : MonoBehaviour
 {
     public float playerSpeed = 5f;
     public float rotationSpeed = 720f;
+    public float waterGravity = -1.5f;
 
     // monkey speech bubble
     public GameObject speechBubble;
@@ -13,6 +15,10 @@ public class oceanPlayerControl : MonoBehaviour
 
     public HealthBarUI healthBar; // Reference to the HealthBarUI script
     public GameObject confetti;
+
+    private int bananaCount = 0; 
+    public int totalBananas = 23; 
+    public TextMeshProUGUI bananaText;
 
     public AudioClip bananaPickupSound;
     private AudioSource audioSource;
@@ -62,12 +68,11 @@ public class oceanPlayerControl : MonoBehaviour
 
     void Start()
     {
-        
-            speechBubble.SetActive(true);
-            Invoke(nameof(HideSpeechBubble),
-                speechBubbleDelay);
-            Invoke(nameof(showBananas), speechBubbleDelay);
-
+        UpdateBananaUI();
+        speechBubble.SetActive(true);
+        Invoke(nameof(HideSpeechBubble),
+            speechBubbleDelay);
+        Invoke(nameof(showBananas), speechBubbleDelay);
     }
 
     
@@ -120,14 +125,15 @@ public class oceanPlayerControl : MonoBehaviour
                 transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
         }
 
-        // 4. Underwater movement has no ground gravity or jumping.
-        verticalSpeed = 0f;
+        // slow underwater gravity so the monkey settles back to the sea floor if it makes contact 
+        // with a hill 
+        verticalSpeed = waterGravity;
         Vector3 velocity = move * playerSpeed;
         velocity.y = verticalSpeed;
         controller.Move(velocity * Time.deltaTime);
+        
     }
 
-    private int bananaCount = 0;
 
     void OnTriggerEnter(Collider other)
     {
@@ -144,16 +150,24 @@ public class oceanPlayerControl : MonoBehaviour
             
             other.gameObject.SetActive(false);
             bananaCount++;
-            Debug.Log("Bananas collected: " + bananaCount + " / 5");
+            UpdateBananaUI();
+            Debug.Log("Bananas collected: " + bananaCount + " / 23");
 
             healthBar.AddHealth(10f);
 
         }
 
-        if (bananaCount >= 5)
+        if (bananaCount >= 23)
         {
             healthBar.StopHealthBar();
             confetti.SetActive(true);
+        }
+    }
+
+    void UpdateBananaUI() {
+        if (bananaText != null) {
+            int remainingBananas = Mathf.Max(0, totalBananas - bananaCount);
+            bananaText.text = "Bananas Remaining: " + remainingBananas.ToString();
         }
     }
 
